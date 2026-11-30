@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="./Logo.png" alt="Logo ReseñAlA SV" width="150"/>
+  <img src="./Logo.jpg" alt="Logo ReseñAlA SV" width="150"/>
 
   # ReseñAlA SV
 
