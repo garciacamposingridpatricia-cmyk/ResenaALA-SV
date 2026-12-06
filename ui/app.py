@@ -1,12 +1,12 @@
+import sys
+from pathlib import Path
 
 import streamlit as st
 
-from ui.dashboard import mostrar_dashboard
+BASE_DIR = Path(__file__).resolve().parent.parent
 
-
-# ==========================================
-# CONFIGURACIÓN GENERAL
-# ==========================================
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
 
 st.set_page_config(
     page_title="RESEÑAIA 2.0",
@@ -15,121 +15,34 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-
-# ==========================================
-# ESTILOS
-# ==========================================
-
-from ui.componentes import (
-    cargar_estilos,
-    mostrar_pie_pagina
-)
+from ui.componentes import cargar_estilos
+from ui.dashboard import mostrar_dashboard
+from ui.analisis import mostrar_analisis
+from ui.negocios import mostrar_negocios
+from ui.historial import mostrar_historial
+from ui.reportes import mostrar_reportes
 
 cargar_estilos()
 
-
-# ==========================================
-# NAVEGACIÓN
-# ==========================================
-
-if "pagina" not in st.session_state:
-    st.session_state.pagina = "Dashboard"
-
+pantallas = {
+    "Dashboard": mostrar_dashboard,
+    "Analizar reseñas": mostrar_analisis,
+    "Negocios": mostrar_negocios,
+    "Historial": mostrar_historial,
+    "Reportes": mostrar_reportes
+}
 
 with st.sidebar:
-
     st.title("RESEÑAIA")
-
-    st.caption(
-        "Sistema inteligente de análisis"
-    )
-
+    st.caption("Sistema inteligente de análisis")
     st.divider()
-
     st.subheader("Navegación")
-
     pagina = st.radio(
         "Selecciona una sección:",
-        [
-            "Dashboard",
-            "Analizar reseñas",
-            "Negocios",
-            "Historial",
-            "Reportes"
-        ],
+        list(pantallas),
         key="pagina"
     )
-
     st.divider()
-
     st.caption("RESEÑAIA 2.0 | 2026")
 
-
-# ==========================================
-# CARGAR PANTALLAS
-# ==========================================
-
-if pagina == "Dashboard":
-
-    mostrar_dashboard()
-
-
-elif pagina == "Analizar reseñas":
-
-    st.title("Analizar reseñas")
-
-    st.write(
-        "Analiza comentarios de tus clientes "
-        "mediante el motor de inteligencia artificial."
-    )
-
-    st.info(
-        "Esta sección se conectará con el clasificador híbrido."
-    )
-
-
-elif pagina == "Negocios":
-
-    st.title("Gestión de negocios")
-
-    st.write(
-        "Administra los negocios registrados en RESEÑAIA."
-    )
-
-    st.info(
-        "Esta sección se conectará con la gestión de negocios."
-    )
-
-
-elif pagina == "Historial":
-
-    st.title("Historial de reseñas")
-
-    st.write(
-        "Consulta las reseñas analizadas anteriormente."
-    )
-
-    st.info(
-        "Esta sección se conectará con el historial de SQLite."
-    )
-
-
-elif pagina == "Reportes":
-
-    st.title("Reportes")
-
-    st.write(
-        "Consulta y genera reportes de los resultados obtenidos."
-    )
-
-    st.info(
-        "Esta sección se conectará con el módulo de reportes."
-    )
-
-
-# ==========================================
-# PIE DE PÁGINA
-# ==========================================
-
-if pagina != "Dashboard":
-    mostrar_pie_pagina()
+pantallas[pagina]()

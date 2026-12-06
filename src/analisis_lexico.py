@@ -1,246 +1,93 @@
-from database import obtener_conexion
-from procesamiento import normalizar_texto
+import re
+try:
+    from .database import obtener_conexion
+    from .procesamiento import normalizar_texto
+except ImportError:
+    from database import obtener_conexion
+    from procesamiento import normalizar_texto
+
+NEGACIONES = {'no', 'nunca', 'jamas', 'tampoco'}
+INTENSIFICADORES = {'muy': 1.5, 'demasiado': 1.7, 'bastante': 1.3, 'sumamente': 1.8, 'poco': -0.7}
 
 
-NEGACIONES = {
-    "no", "nunca", "jamas", "tampoco"
-}
-
-INTENSIFICADORES = {
-    "muy": 1.5,
-    "demasiado": 1.7,
-    "bastante": 1.3,
-    "sumamente": 1.8,
-    "poco": 0.7
-}
-
-
-def cargar_vocabulario(sector="general"):
-    """
-    Obtiene palabras y expresiones desde SQLite.
-    Incluye vocabulario general y del sector seleccionado.
-    """
-
+def cargar_vocabulario(sector='general'):
     conexion = obtener_conexion()
-    cursor = conexion.cursor()
-
-    cursor.execute("""
-        SELECT p.palabra, c.codigo, p.puntuacion
-        FROM palabras_clave p
-        JOIN categorias c ON p.categoria_id = c.id
-        WHERE p.activo = 1
-        AND p.sector IN ('general', ?)
-    """, (sector,))
-
-    palabras = cursor.fetchall()
-
-    cursor.execute("""
-        SELECT e.expresion, c.codigo, e.puntuacion
-        FROM expresiones e
-        JOIN categorias c ON e.categoria_id = c.id
-        WHERE e.activo = 1
-        AND e.sector IN ('general', ?)
-    """, (sector,))
-
-    expresiones = cursor.fetchall()
-
-    conexion.close()
-
-    return palabras, expresiones
-
-
-def analizar_expresiones(texto, expresiones):
-    """
-    Busca primero expresiones completas para evitar
-    contar sus palabras individuales dos veces.
-    """
-
-    puntuacion = 0
-    coincidencias = []
-    texto_trabajo = f" {texto} "
-
-    expresiones_ordenadas = sorted(
-        expresiones,
-        key=lambda x: len(x["expresion"].split()),
-        reverse=True
-    )
-
-    for expresion in expresiones_ordenadas:
-
-        patron = f" {expresion['expresion']} "
-
-        if patron in texto_trabajo:
-            puntuacion += expresion["puntuacion"]
-            coincidencias.append({
-                "texto": expresion["expresion"],
-                "tipo": "expresion",
-                "sentimiento": expresion["codigo"],
-                "puntuacion": expresion["puntuacion"]
-            })
-
-            texto_trabajo = texto_trabajo.replace(
-                patron,
-                " " * len(patron)
-            )
-
-    return puntuacion, coincidencias, texto_trabajo.strip()
-
-
-def analizar_palabras(texto, palabras):
-    """
-    Analiza palabras individuales y considera negaciones
-    e intensificadores cercanos.
-    """
-
-    tokens = texto.split()
-    puntuacion = 0
-    coincidencias = []
-
-    for i, palabra in enumerate(tokens):
-
-        coincidencia = next(
-            (p for p in palabras if p["palabra"] == palabra),
-            None
-        )
-
-        if not coincidencia:
-            continue
-
-        valor = coincidencia["puntuacion"]
-
-        contexto = tokens[max(0, i - 3):i]
-
-        if any(token in NEGACIONES for token in contexto):
-
-            valor *= -1
-
-        if i > 0 and tokens[i - 1] in INTENSIFICADORES:
-            valor *= INTENSIFICADORES[tokens[i - 1]]
-
-        puntuacion += valor
-
-        sentimiento = (
-            "positivo" if valor > 0
-            else "negativo" if valor < 0
-            else "neutro"
-        )
-
-        coincidencias.append({
-            "texto": palabra,
-            "tipo": "palabra",
-            "sentimiento": sentimiento,
-            "puntuacion": round(valor, 2)
-        })
-
-    return puntuacion, coincidencias
+    try:
+        resultados = []
+        for tabla, campo in [('palabras_clave', 'palabra'), ('expresiones', 'expresion')]:
+            filas = conexion.execute(f'''SELECT p.{campo}, c.codigo, p.puntuacion, p.sector
+                FROM {tabla} p JOIN categorias c ON p.categoria_id = c.id
+                WHERE p.activo = 1 AND p.sector IN ('general', ?)
+                ORDER BY CASE WHEN p.sector = ? THEN 1 ELSE 0 END''', (sector, sector)).fetchall()
+            vocabulario = {}
+            for fila in filas:
+                registro = dict(fila)
+                clave = normalizar_texto(registro[campo])
+                if clave:
+                    registro[campo] = clave
+                    vocabulario[clave] = registro
+            resultados.append(list(vocabulario.values()))
+        return tuple(resultados)
+    finally:
+        conexion.close()
 
 
 def clasificar_puntuacion(puntuacion, positivos, negativos):
-    """
-    Clasifica el comentario según su puntuación.
-    """
-
-    if positivos > 0 and negativos > 0:
-        return "mixto"
-
-    if puntuacion >= 1.5:
-        return "positivo"
-
-    if puntuacion <= -1.5:
-        return "negativo"
-
-    return "neutro"
+    if positivos and negativos:
+        return 'mixto'
+    if positivos:
+        return 'positivo'
+    if negativos:
+        return 'negativo'
+    return 'neutro'
 
 
-def analizar_sentimiento(comentario, sector="general"):
-    """
-    Ejecuta el análisis léxico completo.
-    """
-
+def analizar_sentimiento(comentario, sector='general'):
+    if not isinstance(comentario, str) or not comentario.strip():
+        raise ValueError('El comentario esta vacio.')
     texto = normalizar_texto(comentario)
-
-    palabras_db, expresiones_db = cargar_vocabulario(sector)
-
-    palabras = [
-        {
-            "palabra": fila["palabra"],
-            "codigo": fila["codigo"],
-            "puntuacion": fila["puntuacion"]
-        }
-        for fila in palabras_db
-    ]
-
-    expresiones = [
-        {
-            "expresion": fila["expresion"],
-            "codigo": fila["codigo"],
-            "puntuacion": fila["puntuacion"]
-        }
-        for fila in expresiones_db
-    ]
-
-    puntuacion_exp, coincidencias_exp, texto_restante = (
-        analizar_expresiones(texto, expresiones)
-    )
-
-    puntuacion_pal, coincidencias_pal = analizar_palabras(
-        texto_restante,
-        palabras
-    )
-
-    puntuacion_total = puntuacion_exp + puntuacion_pal
-
-    coincidencias = coincidencias_exp + coincidencias_pal
-
-    positivos = sum(
-        1 for c in coincidencias
-        if c["sentimiento"] == "positivo"
-    )
-
-    negativos = sum(
-        1 for c in coincidencias
-        if c["sentimiento"] == "negativo"
-    )
-
-    sentimiento = clasificar_puntuacion(
-        puntuacion_total,
-        positivos,
-        negativos
-    )
-
-    return {
-        "comentario": comentario,
-        "normalizado": texto,
-        "sentimiento": sentimiento,
-        "puntuacion": round(puntuacion_total, 2),
-        "coincidencias": coincidencias
-    }
+    palabras, expresiones = cargar_vocabulario(sector)
+    entradas = {}
+    for filas, campo in [(palabras, 'palabra'), (expresiones, 'expresion')]:
+        for fila in filas:
+            clave = tuple(fila[campo].split())
+            entradas[clave] = (campo, float(fila['puntuacion']))
+    longitudes = sorted({len(k) for k in entradas}, reverse=True)
+    coincidencias = []
+    # Conservar limites antes de eliminar la puntuacion.
+    original = re.sub(r'https?://\S+', ' ', comentario)
+    for fragmento in re.split(r'[.!?;,:\n]+', original):
+        normalizado = normalizar_texto(fragmento)
+        normalizado = re.sub(r'\bno (?:solo|solamente)\b', ' ', normalizado)
+        for clausula in re.split(r'\b(?:pero|sino|aunque|sin embargo|y|ni)\b', normalizado):
+            tokens = clausula.split()
+            i = 0
+            limite = 0
+            while i < len(tokens):
+                clave = next((tuple(tokens[i:i+n]) for n in longitudes if i+n <= len(tokens) and tuple(tokens[i:i+n]) in entradas), None)
+                if clave is None:
+                    i += 1
+                    continue
+                tipo, valor = entradas[clave]
+                contexto = tokens[max(limite, i-4):i]
+                if contexto and contexto[-1] in INTENSIFICADORES:
+                    valor *= INTENSIFICADORES[contexto[-1]]
+                if any(t in NEGACIONES for t in contexto):
+                    valor *= -1
+                coincidencias.append({'texto': ' '.join(clave), 'tipo': tipo,
+                    'sentimiento': 'positivo' if valor > 0 else 'negativo' if valor < 0 else 'neutro',
+                    'puntuacion': round(valor, 2)})
+                i += len(clave)
+                limite = i
+    positivos = sum(c['sentimiento'] == 'positivo' for c in coincidencias)
+    negativos = sum(c['sentimiento'] == 'negativo' for c in coincidencias)
+    puntuacion = round(sum(c['puntuacion'] for c in coincidencias), 2)
+    return {'comentario': comentario, 'normalizado': texto,
+            'sentimiento': clasificar_puntuacion(puntuacion, positivos, negativos),
+            'puntuacion': puntuacion, 'coincidencias': coincidencias,
+            'evidencia_lexica': bool(coincidencias)}
 
 
-if __name__ == "__main__":
-
-    pruebas = [
-        "La comida está buena",
-        "La comida no está buena",
-        "La comida no está nada buena",
-        "La comida no está mala",
-        "La atención fue horrible",
-        "El servicio fue excelente",
-        "No me gustó nada",
-        "La atención fue buena pero la comida fue horrible"
-    ]
-
-    print("===================================")
-    print("       RESEÑAIA 2.0")
-    print("       MOTOR DE ANALISIS")
-    print("===================================")
-
-    for comentario in pruebas:
-
-        resultado = analizar_sentimiento(comentario)
-
-        print("\nComentario:", comentario)
-        print("Sentimiento:", resultado["sentimiento"])
-        print("Puntuación:", resultado["puntuacion"])
-        print("Coincidencias:", resultado["coincidencias"])
-        print("-----------------------------------")
+if __name__ == '__main__':
+    for comentario in ['La comida esta buena', 'La comida no esta buena', 'La comida no esta nada buena', 'La comida no esta mala', 'La atencion fue horrible', 'El servicio fue excelente', 'No me gusto nada', 'La atencion fue buena pero la comida fue horrible']:
+        print(analizar_sentimiento(comentario))

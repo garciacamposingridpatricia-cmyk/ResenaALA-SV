@@ -1,0 +1,202 @@
+
+comentario,sentimiento,sector
+"La atención fue excelente y el personal muy amable",positivo,restaurante
+"La comida estaba deliciosa y llegó caliente",positivo,restaurante
+"El restaurante tiene un ambiente agradable y acogedor",positivo,restaurante
+"Los platillos tienen buen sabor y porciones generosas",positivo,restaurante
+"Me atendieron rápidamente y resolvieron mis dudas",positivo,restaurante
+"Los ingredientes se sentían frescos y de buena calidad",positivo,restaurante
+"El menú tiene opciones variadas y precios razonables",positivo,restaurante
+"El servicio fue atento desde que llegamos",positivo,restaurante
+"Todo estuvo perfecto, definitivamente volvería",positivo,restaurante
+"Una experiencia excelente, recomiendo este restaurante",positivo,restaurante
+"Encontré exactamente el producto que necesitaba",positivo,comercio
+"Los precios son accesibles y la calidad es excelente",positivo,comercio
+"El personal fue amable y me ayudó a elegir",positivo,comercio
+"El producto llegó en excelentes condiciones",positivo,comercio
+"Hay bastante variedad de productos disponibles",positivo,comercio
+"La compra fue rápida y sencilla",positivo,comercio
+"Me ofrecieron una solución muy satisfactoria",positivo,comercio
+"Los productos tienen una excelente relación calidad precio",positivo,comercio
+"Volvería a comprar aquí sin ninguna duda",positivo,comercio
+"Una tienda ordenada, con buena atención y buenos precios",positivo,comercio
+"La habitación estaba limpia y muy cómoda",positivo,hotel
+"El personal fue atento durante toda nuestra estadía",positivo,hotel
+"El desayuno estuvo delicioso y tenía muchas opciones",positivo,hotel
+"La ubicación del hotel es excelente",positivo,hotel
+"Las instalaciones están bien cuidadas y son agradables",positivo,hotel
+"El proceso de reservación fue rápido y sencillo",positivo,hotel
+"Las camas son cómodas y pudimos descansar muy bien",positivo,hotel
+"El servicio de limpieza fue excelente",positivo,hotel
+"Disfrutamos mucho nuestra estadía, todo estuvo muy bien",positivo,hotel
+"Definitivamente recomendaría este hotel",positivo,hotel
+"La propiedad tiene una ubicación excelente",positivo,inmobiliaria
+"El personal explicó claramente todos los detalles del inmueble",positivo,inmobiliaria
+"La vivienda tiene espacios amplios y bien distribuidos",positivo,inmobiliaria
+"El proceso de compra fue transparente y profesional",positivo,inmobiliaria
+"Recibí asesoría completa durante todo el proceso",positivo,inmobiliaria
+"El terreno tiene acceso a servicios básicos",positivo,inmobiliaria
+"Las fotografías representan fielmente la propiedad",positivo,inmobiliaria
+"El precio es adecuado para las características del inmueble",positivo,inmobiliaria
+"La atención del asesor fue excelente",positivo,inmobiliaria
+"Encontré una propiedad que cumple con todas mis expectativas",positivo,inmobiliaria
+"El servicio fue profesional y puntual",positivo,servicios
+"Me solucionaron el problema de manera rápida",positivo,servicios
+"El personal demuestra experiencia y conocimiento",positivo,servicios
+"Recibí una atención personalizada y amable",positivo,servicios
+"Cumplieron con todo lo que habían prometido",positivo,servicios
+"El trabajo quedó excelente y con buenos acabados",positivo,servicios
+"La comunicación fue clara durante todo el proceso",positivo,servicios
+"El servicio tiene una excelente relación calidad precio",positivo,servicios
+"Fueron responsables y entregaron el trabajo a tiempo",positivo,servicios
+"Estoy muy satisfecho con el resultado obtenido",positivo,servicios
+"La comida estaba fría y sin sabor",negativo,restaurante
+"El servicio fue demasiado lento y desorganizado",negativo,restaurante
+"La atención del personal fue horrible y grosera",negativo,restaurante
+"Los precios son muy elevados para la calidad ofrecida",negativo,restaurante
+"El lugar estaba sucio y las mesas sin limpiar",negativo,restaurante
+"El pedido llegó incompleto y después de mucho tiempo",negativo,restaurante
+"Los alimentos estaban quemados y mal preparados",negativo,restaurante
+"No respetaron mi reservación y tuve que esperar",negativo,restaurante
+"La experiencia fue decepcionante, no volvería",negativo,restaurante
+"No recomiendo este restaurante por su mal servicio",negativo,restaurante
+"El producto dejó de funcionar al poco tiempo",negativo,comercio
+"Los precios son demasiado altos en comparación con otros establecimientos",negativo,comercio
+"El personal no quiso ayudarme con mi consulta",negativo,comercio
+"Recibí un artículo dañado y no me dieron solución",negativo,comercio
+"Hay muy poca variedad de productos",negativo,comercio
+"El pedido llegó tarde y en malas condiciones",negativo,comercio
+"No respetaron la garantía del producto",negativo,comercio
+"El proceso de devolución fue complicado y lento",negativo,comercio
+"La atención fue pésima y poco profesional",negativo,comercio
+"No volvería a comprar en esta tienda",negativo,comercio
+"La habitación estaba sucia y tenía mal olor",negativo,hotel
+"El aire acondicionado no funcionaba correctamente",negativo,hotel
+"El personal fue poco amable durante nuestra estadía",negativo,hotel
+"El ruido de las habitaciones cercanas no nos dejó dormir",negativo,hotel
+"El desayuno era escaso y de mala calidad",negativo,hotel
+"Las instalaciones están deterioradas y descuidadas",negativo,hotel
+"La habitación no coincidía con las fotografías",negativo,hotel
+"El proceso de entrada fue lento y desorganizado",negativo,hotel
+"El precio es excesivo para las condiciones del hotel",negativo,hotel
+"No recomendaría este hotel por la mala experiencia",negativo,hotel
+"La propiedad tenía problemas que no fueron informados",negativo,inmobiliaria
+"El asesor nunca respondió mis mensajes",negativo,inmobiliaria
+"El inmueble está deteriorado y necesita muchas reparaciones",negativo,inmobiliaria
+"El precio anunciado no coincide con el precio final",negativo,inmobiliaria
+"La ubicación no es adecuada para mis necesidades",negativo,inmobiliaria
+"El proceso de compra fue confuso y poco transparente",negativo,inmobiliaria
+"Las fotografías no muestran el verdadero estado de la propiedad",negativo,inmobiliaria
+"No cumplieron con la fecha acordada para la entrega",negativo,inmobiliaria
+"Recibí información incorrecta sobre los servicios disponibles",negativo,inmobiliaria
+"No recomendaría esta inmobiliaria por su falta de profesionalismo",negativo,inmobiliaria
+"El servicio fue deficiente y no resolvieron mi problema",negativo,servicios
+"El técnico llegó tarde y no avisó",negativo,servicios
+"Me cobraron por un trabajo que quedó mal realizado",negativo,servicios
+"El personal fue irresponsable y poco profesional",negativo,servicios
+"No cumplieron con lo acordado",negativo,servicios
+"Tuve que llamar varias veces para recibir atención",negativo,servicios
+"El trabajo quedó incompleto y con muchos errores",negativo,servicios
+"El costo final fue mucho mayor al presupuesto inicial",negativo,servicios
+"No recibí ninguna respuesta después de solicitar ayuda",negativo,servicios
+"Fue una experiencia decepcionante, no volvería a contratarlos",negativo,servicios
+"El restaurante abre de lunes a domingo",neutro,restaurante
+"El establecimiento cuenta con veinte mesas",neutro,restaurante
+"El menú incluye desayunos, almuerzos y cenas",neutro,restaurante
+"El horario de atención es de ocho de la mañana a diez de la noche",neutro,restaurante
+"El restaurante ofrece servicio para llevar",neutro,restaurante
+"El establecimiento está ubicado en el centro de la ciudad",neutro,restaurante
+"El menú incluye opciones vegetarianas",neutro,restaurante
+"Se aceptan pagos en efectivo y con tarjeta",neutro,restaurante
+"El restaurante dispone de estacionamiento para clientes",neutro,restaurante
+"Las reservaciones pueden realizarse por teléfono",neutro,restaurante
+"La tienda comercializa ropa para hombres y mujeres",neutro,comercio
+"El establecimiento cuenta con dos sucursales",neutro,comercio
+"Los productos están organizados por categorías",neutro,comercio
+"La tienda atiende de lunes a sábado",neutro,comercio
+"Se ofrecen compras presenciales y por internet",neutro,comercio
+"El establecimiento acepta tarjetas de crédito y débito",neutro,comercio
+"La tienda está ubicada frente al parque municipal",neutro,comercio
+"El catálogo incluye productos nacionales e importados",neutro,comercio
+"Las entregas se realizan en diferentes municipios",neutro,comercio
+"El horario de atención inicia a las nueve de la mañana",neutro,comercio
+"El hotel dispone de treinta habitaciones",neutro,hotel
+"Las reservaciones pueden realizarse desde su página web",neutro,hotel
+"El establecimiento cuenta con piscina y estacionamiento",neutro,hotel
+"El horario de entrada es a las tres de la tarde",neutro,hotel
+"El hotel ofrece habitaciones individuales y familiares",neutro,hotel
+"El desayuno está incluido en algunas tarifas",neutro,hotel
+"El establecimiento se encuentra a cinco kilómetros del aeropuerto",neutro,hotel
+"Las habitaciones cuentan con televisión y aire acondicionado",neutro,hotel
+"El hotel dispone de servicio de lavandería",neutro,hotel
+"El establecimiento acepta reservaciones para grupos",neutro,hotel
+"La inmobiliaria ofrece casas, terrenos y apartamentos",neutro,inmobiliaria
+"La propiedad cuenta con tres habitaciones",neutro,inmobiliaria
+"El terreno tiene una extensión de quinientos metros cuadrados",neutro,inmobiliaria
+"El inmueble está ubicado en una zona residencial",neutro,inmobiliaria
+"La vivienda dispone de dos baños y un estacionamiento",neutro,inmobiliaria
+"El precio de venta está publicado en el anuncio",neutro,inmobiliaria
+"La propiedad cuenta con acceso a agua potable y electricidad",neutro,inmobiliaria
+"Las visitas se coordinan mediante una cita previa",neutro,inmobiliaria
+"La inmobiliaria trabaja con propiedades comerciales y residenciales",neutro,inmobiliaria
+"El inmueble está disponible para venta y alquiler",neutro,inmobiliaria
+"La empresa ofrece servicios de mantenimiento",neutro,servicios
+"Las solicitudes de atención se reciben por teléfono",neutro,servicios
+"El horario de oficina es de ocho a cinco",neutro,servicios
+"El servicio está disponible para empresas y particulares",neutro,servicios
+"Los trabajos se realizan mediante cita previa",neutro,servicios
+"La empresa cuenta con un equipo de técnicos",neutro,servicios
+"Las cotizaciones se entregan después de una evaluación",neutro,servicios
+"El servicio tiene cobertura en varios municipios",neutro,servicios
+"Los pagos pueden realizarse mediante transferencia bancaria",neutro,servicios
+"La empresa ofrece atención presencial y a domicilio",neutro,servicios
+"La comida estaba deliciosa, pero el servicio fue muy lento",mixto,restaurante
+"El personal fue amable, aunque los alimentos llegaron fríos",mixto,restaurante
+"El ambiente es agradable, pero los precios son demasiado altos",mixto,restaurante
+"Los platillos tienen buen sabor, aunque las porciones son pequeñas",mixto,restaurante
+"La atención fue excelente, pero el pedido llegó incompleto",mixto,restaurante
+"El lugar está limpio, aunque la música tiene demasiado volumen",mixto,restaurante
+"El menú es variado, pero algunos platos estaban mal preparados",mixto,restaurante
+"La comida estuvo buena, pero tuvimos que esperar demasiado",mixto,restaurante
+"El restaurante tiene buena ubicación, aunque el estacionamiento es pequeño",mixto,restaurante
+"El personal fue atento, pero no respetaron nuestra reservación",mixto,restaurante
+"El producto es de buena calidad, pero su precio es elevado",mixto,comercio
+"La tienda está bien organizada, aunque la atención fue lenta",mixto,comercio
+"Encontré lo que buscaba, pero el proceso de pago fue complicado",mixto,comercio
+"El personal fue amable, pero no tenían disponible el producto",mixto,comercio
+"Los productos son variados, aunque algunos tienen precios altos",mixto,comercio
+"La entrega fue puntual, pero el artículo llegó dañado",mixto,comercio
+"Me ofrecieron un buen descuento, pero no respetaron la garantía",mixto,comercio
+"La tienda tiene buenos precios, aunque está lejos de mi domicilio",mixto,comercio
+"El producto funciona correctamente, pero el empaque estaba deteriorado",mixto,comercio
+"La compra fue sencilla, aunque la devolución resultó complicada",mixto,comercio
+"La habitación era cómoda, pero el baño estaba sucio",mixto,hotel
+"El desayuno estuvo excelente, aunque el servicio de limpieza fue lento",mixto,hotel
+"El hotel tiene buena ubicación, pero las habitaciones son pequeñas",mixto,hotel
+"El personal fue amable, aunque el aire acondicionado no funcionaba",mixto,hotel
+"Las instalaciones son amplias, pero necesitan mantenimiento",mixto,hotel
+"La cama era cómoda, pero había mucho ruido durante la noche",mixto,hotel
+"El proceso de reservación fue sencillo, aunque la entrada fue lenta",mixto,hotel
+"El desayuno tenía variedad, pero algunos alimentos estaban fríos",mixto,hotel
+"La piscina estaba limpia, aunque el estacionamiento era limitado",mixto,hotel
+"La estadía fue agradable, pero el precio fue demasiado elevado",mixto,hotel
+"La propiedad tiene buena ubicación, pero necesita algunas reparaciones",mixto,inmobiliaria
+"El asesor fue profesional, aunque tardó en responder mis consultas",mixto,inmobiliaria
+"La vivienda tiene espacios amplios, pero el precio es elevado",mixto,inmobiliaria
+"El terreno tiene buen acceso, aunque no cuenta con todos los servicios",mixto,inmobiliaria
+"Las fotografías son claras, pero no muestran algunos detalles importantes",mixto,inmobiliaria
+"El proceso fue transparente, aunque la documentación tardó en entregarse",mixto,inmobiliaria
+"La casa tiene una distribución adecuada, pero necesita pintura",mixto,inmobiliaria
+"La atención fue buena, aunque no encontramos una propiedad que se ajustara al presupuesto",mixto,inmobiliaria
+"El inmueble está en una zona tranquila, pero lejos del transporte público",mixto,inmobiliaria
+"El asesor conoce las propiedades, aunque la comunicación fue irregular",mixto,inmobiliaria
+"El técnico fue puntual, pero el trabajo quedó incompleto",mixto,servicios
+"La atención fue excelente, aunque el costo del servicio fue elevado",mixto,servicios
+"El personal fue profesional, pero tardaron en resolver el problema",mixto,servicios
+"El trabajo quedó bien realizado, aunque se entregó fuera de plazo",mixto,servicios
+"La comunicación fue clara, pero hubo cambios en el presupuesto",mixto,servicios
+"El servicio fue rápido, aunque no solucionó todos los inconvenientes",mixto,servicios
+"El equipo tenía experiencia, pero faltaron herramientas para completar el trabajo",mixto,servicios
+"El resultado fue satisfactorio, aunque la coordinación fue complicada",mixto,servicios
+"El precio fue razonable, pero la atención posterior fue deficiente",mixto,servicios
+"Cumplieron con parte del acuerdo, aunque dejaron algunos detalles pendientes",mixto,servicios
