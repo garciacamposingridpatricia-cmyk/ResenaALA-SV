@@ -1,3 +1,0 @@
-﻿id;negocio_id;negocio;sector;comentario;sentimiento_original;sentimiento;puntuacion_hibrida;estado_revision;fecha_analisis
-2;2;freund;comercio;el personal fue muy amable;positivo;positivo;0.5171;pendiente;2026-12-01 03:29:41
-1;1;Andreita;restaurante;el lugar me encanto;negativo;positivo;0.3138;revisada;2026-12-01 03:29:03
